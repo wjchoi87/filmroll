@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 레트로 필름 감성: 거의 검은 배경 + 크림 텍스트. Edge-to-edge라 상태바는 투명. -->
+    <style name="Theme.FilmRoll" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/film_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/film_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

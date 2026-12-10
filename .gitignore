@@ -1,0 +1,23 @@
+*.iml
+.gradle
+/local.properties
+.idea
+.DS_Store
+build
+/captures
+.externalNativeBuild
+.cxx
+*.xapk
+*.apk
+.kotlin
+
+# 서명 설정 — 로컬 전용 파일, 커밋 금지
+keystore.properties
+*.jks
+*.keystore
+
+# 기기 스크린샷·임시 산출물
+.shots/
+*_view.png
+classes.jar
+
