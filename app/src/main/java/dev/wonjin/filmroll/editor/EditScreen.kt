@@ -1,13 +1,9 @@
 package dev.wonjin.filmroll.editor
 
-import android.Manifest
 import android.app.Activity
-import android.content.Context
 import android.net.Uri
-import android.provider.MediaStore
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,17 +11,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -43,7 +34,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -258,175 +248,44 @@ fun EditScreen(
     }
 }
 
-/** 최근 사진 그리드 피커 */
+/**
+ * 시스템 Photo Picker로 편집할 사진 1장 고르기.
+ */
 /*
- * 변경 전 정책: 피커 진입 시 사진 목록을 1회 동기 로딩했다.
- *   Android 13+에서 이미지 읽기 권한이 없으면 쿼리가 비어 항상 "사진이 없다"가 떴다.
- * 변경 후 정책: 진입 시 이미지 읽기 권한을 확인하고, 없으면 "허락하기" 버튼으로 요청한다.
- *   권한이 허용되면 목록을 로드하고, 거부 상태면 안내 문구를 보여준다.
- * 변경 이유: 매니페스트에 READ_MEDIA_IMAGES가 없어 갤러리 편집 기능이 동작하지 않았다.
- * 영향 범위: Android 13(API 33) 이상은 READ_MEDIA_IMAGES, 미만은 READ_EXTERNAL_STORAGE를 사용.
+ * 변경 전 정책: 앱이 직접 만든 최근 사진 그리드(MediaStore 최신 120장)를 띄웠다.
+ *   그 목록을 읽으려고 READ_MEDIA_IMAGES(API 33+) / READ_EXTERNAL_STORAGE 권한을 요청했다.
+ * 변경 후 정책: 진입하자마자 시스템 Photo Picker(이미지만)를 1회 연다. 권한 요청 없음.
+ *   사진을 고르면 onPick(uri), 취소하면 onBack. 회전·재구성으로 다시 열리지 않게
+ *   열었는지 여부를 rememberSaveable로 기억한다. 피커가 떠 있는 동안 뒤는 검은 화면 + 로딩.
+ * 변경 이유: Google Play 사진·동영상 권한 정책 — 사진 편집·관리가 핵심 기능이 아닌 앱은
+ *   광범위한 사진 권한 대신 Photo Picker를 써야 한다 (2026-12-13).
+ * 영향 범위: 갤러리 편집 진입 흐름만. 고른 URI는 EditorViewModel.load가 즉시 디코드하므로
+ *   피커의 일시적 읽기 권한으로 충분하다. 매니페스트에서 READ_MEDIA_IMAGES 삭제.
+ *   Photo Picker가 없는 구형 기기는 androidx가 문서 선택기(ACTION_OPEN_DOCUMENT)로 대체한다.
  */
 @Composable
 private fun GalleryPicker(
     onPick: (Uri) -> Unit,
     onBack: () -> Unit,
 ) {
-    val context = LocalContext.current
-    val imagePermission = if (android.os.Build.VERSION.SDK_INT >= 33) {
-        Manifest.permission.READ_MEDIA_IMAGES
-    } else {
-        Manifest.permission.READ_EXTERNAL_STORAGE
+    var launched by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    val pickerLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()
+    ) { uri ->
+        if (uri != null) onPick(uri) else onBack()
     }
-    var hasPermission by remember {
-        mutableStateOf(
-            androidx.core.content.ContextCompat.checkSelfPermission(context, imagePermission) ==
-                android.content.pm.PackageManager.PERMISSION_GRANTED
-        )
-    }
-    var photos by remember { mutableStateOf<List<Uri>?>(null) }
-    val permissionLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
-        androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
-    ) { granted ->
-        hasPermission = granted
-        if (granted) photos = loadRecentPhotos(context)
-    }
-    LaunchedEffect(hasPermission) {
-        if (hasPermission) photos = loadRecentPhotos(context)
-    }
-
-    Column(Modifier.fillMaxSize().background(Color.Black)) {
-        Row(
-            Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 4.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            IconButton(onBack) {
-                Icon(Icons.Filled.ArrowBack, "뒤로", tint = FilmCream)
-            }
-            Text("사진 고르기", color = FilmCream, fontWeight = FontWeight.Bold, fontSize = 15.sp)
-        }
-        when {
-            photos == null && !hasPermission -> {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("사진을 보려면 저장소 권한이 필요하다", color = FilmMuted)
-                        Text(
-                            "허락하기",
-                            color = FilmAmber,
-                            modifier = Modifier
-                                .clickable { permissionLauncher.launch(imagePermission) }
-                                .padding(horizontal = 24.dp, vertical = 12.dp),
-                        )
-                    }
-                }
-            }
-            photos == null -> {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(color = FilmAmber)
-                }
-            }
-            photos!!.isEmpty() -> {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("사진이 없다", color = FilmMuted)
-                }
-            }
-            else -> {
-                // edge-to-edge: 마지막 줄이 내비게이션 바 밑으로 들어가지 않게 하단 inset 추가 (2026-12-09)
-                val density = androidx.compose.ui.platform.LocalDensity.current
-                val navBottom = androidx.compose.foundation.layout.WindowInsets.navigationBars
-                    .getBottom(density)
-                    .div(density.density)
-                    .dp
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(3),
-                    contentPadding = PaddingValues(start = 2.dp, top = 2.dp, end = 2.dp, bottom = 2.dp + navBottom),
-                    horizontalArrangement = Arrangement.spacedBy(2.dp),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
-                ) {
-                    items(photos!!, key = { it.toString() }) { uri ->
-                        PickerThumb(
-                            uri = uri,
-                            onClick = { onPick(uri) },
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun PickerThumb(uri: Uri, onClick: () -> Unit) {
-    val context = LocalContext.current
-    val bitmap by produceState<android.graphics.Bitmap?>(initialValue = null, uri) {
-        value = withContext(Dispatchers.IO) {
-            runCatching {
-                val opts = android.graphics.BitmapFactory.Options().apply {
-                    inSampleSize = 8
-                }
-                /*
-                 * 썸네일에도 EXIF 회전 반영 (버그 보고 2026-12-08 "사진 선택시 제대로 표시 안 됨").
-                 * 변경 전 정책: 픽셀 그대로 디코드 — 세로로 찍은 사진이 피커에서 옆으로 누워 보였다.
-                 * 변경 후 정책: EXIF TAG_ORIENTATION을 읽어 편집 화면과 같은 회전을 적용.
-                 * 영향 범위: 사진 고르기 그리드 썸네일 표시만.
-                 */
-                val raw = context.contentResolver.openInputStream(uri)?.use {
-                    android.graphics.BitmapFactory.decodeStream(it, null, opts)
-                } ?: return@runCatching null
-                val exif = context.contentResolver.openInputStream(uri)?.use {
-                    androidx.exifinterface.media.ExifInterface(it).getAttributeInt(
-                        androidx.exifinterface.media.ExifInterface.TAG_ORIENTATION,
-                        androidx.exifinterface.media.ExifInterface.ORIENTATION_NORMAL,
-                    )
-                } ?: androidx.exifinterface.media.ExifInterface.ORIENTATION_NORMAL
-                ImageLoad.applyExifRotation(raw, exif)
-            }.getOrNull()
-        }
-    }
-    Box(
-        Modifier
-            .aspectRatio(1f)
-            .clickable { onClick() }
-            .background(Color(0xFF1D1A17)),
-        contentAlignment = Alignment.Center,
-    ) {
-        val bmp = bitmap
-        if (bmp != null) {
-            Image(
-                bitmap = bmp.asImageBitmap(),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
+    LaunchedEffect(Unit) {
+        if (!launched) {
+            launched = true
+            pickerLauncher.launch(
+                androidx.activity.result.PickVisualMediaRequest(
+                    androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly
+                )
             )
         }
     }
-}
 
-/** MediaStore 최근 사진 URI (최대 120장, 최신순) */
-private fun loadRecentPhotos(context: Context): List<Uri> {
-    val projection = arrayOf(MediaStore.Images.Media._ID)
-    val uris = mutableListOf<Uri>()
-    runCatching {
-        context.contentResolver.query(
-            MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
-            projection,
-            null,
-            null,
-            // sortOrder에는 LIMIT을 쓸 수 없다(IllegalArgumentException) — 루프에서 개수 제한
-            "${MediaStore.Images.Media.DATE_ADDED} DESC",
-        )?.use { cursor ->
-            val idCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media._ID)
-            while (cursor.moveToNext() && uris.size < 120) {
-                val id = cursor.getLong(idCol)
-                uris.add(
-                    android.content.ContentUris.withAppendedId(
-                        MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id
-                    )
-                )
-            }
-        }
-    }.onFailure {
-        android.util.Log.e("GalleryPicker", "사진 쿼리 실패", it)
+    Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) {
+        CircularProgressIndicator(color = FilmAmber)
     }
-    return uris
 }
