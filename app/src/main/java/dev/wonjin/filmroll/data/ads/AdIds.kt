@@ -16,8 +16,8 @@ import dev.wonjin.filmroll.BuildConfig
 object AdIds {
 
     // 애드몹 콘솔에서 발급받아 채운다. 비어 있으면 테스트 ID로 폴백.
-    private const val REAL_BANNER = ""
-    private const val REAL_INTERSTITIAL = ""
+    private const val REAL_BANNER = "ca-app-pub-9020549507076205/1888299600"
+    private const val REAL_INTERSTITIAL = "ca-app-pub-9020549507076205/9764413485"
 
     // 구글 공식 테스트 ID (고정값, 변경 금지)
     private const val TEST_BANNER = "ca-app-pub-3940256099942544/6300978111"
