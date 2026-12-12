@@ -29,7 +29,7 @@
              광고 단위 ID는 data/ads/AdIds.kt 에서 빌드 타입별 분기 -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-9020549507076205~4018402487" />
+            android:value="ca-app-pub-9020549507076205~8569489533" />
 
         <activity
             android:name=".MainActivity"
