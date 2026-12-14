@@ -1,4 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">FilmRoll</string>
+
+    <!-- Common actions & content descriptions -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_close">Close</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_share">Share</string>
+    <string name="cd_pro_only">Pro only</string>
+
+    <!-- Camera -->
+    <string name="camera_permission_rationale">Camera permission is required to use the film camera.</string>
+    <string name="camera_permission_allow">Allow</string>
+    <string name="cd_flash">Flash</string>
+    <string name="cd_shutter_sound_on">Shutter sound on</string>
+    <string name="cd_shutter_sound_off">Silent mode</string>
+    <string name="cd_collapse_controls">Collapse controls</string>
+    <string name="cd_expand_controls">Expand controls</string>
+    <string name="cd_import_gallery">Import from gallery</string>
+    <string name="cd_switch_camera">Switch camera</string>
+
+    <!-- Save & error messages -->
+    <string name="msg_saved_to_roll">%1$s · Saved to Roll</string>
+    <string name="msg_save_failed">Failed to save</string>
+    <string name="msg_photo_open_failed">Could not open photo</string>
+
+    <!-- Editor -->
+    <string name="cd_film_preview">Film preview</string>
+    <string name="edit_hold_original">Hold for original</string>
+    <string name="edit_intensity_subtle">Subtle</string>
+    <string name="edit_intensity_strong">Strong</string>
+    <string name="edit_save_to_roll">Save to Roll</string>
+    <string name="edit_export_gallery">Export</string>
+
+    <!-- Rolls -->
+    <string name="rolls_count">%1$d rolls</string>
+    <string name="rolls_new_button">+ New Roll</string>
+    <string name="toast_new_roll_created">New roll loaded. Next shots will be saved here.</string>
+    <string name="toast_empty_roll_ready">An empty roll is already ready.</string>
+    <string name="rolls_empty_message">No film rolls yet</string>
+    <string name="rolls_start_first">Start your first roll</string>
+    <string name="dialog_delete_roll_title">Delete Roll</string>
+    <string name="dialog_delete_roll_message">Delete %2$d photos in %1$s?\nPhotos exported to your gallery will remain.</string>
+    <string name="dialog_rename_roll_title">Rename Roll</string>
+    <string name="roll_shots_progress">%1$d / %2$d</string>
+    <string name="roll_shots_left">%1$d left</string>
+    <string name="roll_shots_full">Full roll</string>
+    <string name="roll_date_pattern">MMM d, yyyy · h:mm a</string>
+
+    <!-- Roll detail -->
+    <string name="roll_detail_shots_left">%1$d / %2$d · %3$d left</string>
+    <string name="roll_detail_shots_full">%1$d / %2$d · Full</string>
+    <string name="roll_detail_empty">No shots in this roll yet</string>
+    <string name="cd_frame_number">Frame %1$d</string>
+    <string name="cd_empty_frame">Empty frame</string>
+    <string name="action_save_to_gallery">Save to Gallery</string>
+
+    <!-- Pro dialog -->
+    <string name="pro_title">FilmRoll Pro</string>
+    <string name="pro_title_unlocked">FilmRoll Pro Active</string>
+    <string name="pro_subtitle">Unlock all 10 films + remove full-screen ads</string>
+    <string name="pro_bullet_no_ads">Remove full-screen ads forever (one-time purchase, no subscription)</string>
+    <string name="pro_unlocked_thanks">All films are unlocked. Thank you.</string>
+    <string name="pro_action_purchase">Purchase</string>
+
+    <!-- Film catalog taglines -->
+    <string name="film_tagline_portra400">Soft skin tones · Warm beige</string>
+    <string name="film_tagline_superia400">Crisp teal and green · Street snap</string>
+    <string name="film_tagline_gold200">Golden sunlight · Nostalgic diary</string>
+    <string name="film_tagline_hp5">Classic monochrome · Documentary grain</string>
+    <string name="film_tagline_cinestill800t">Neon nights · Red halation glow</string>
+    <string name="film_tagline_ektar100">Ultra vivid color · Travel and landscape</string>
+    <string name="film_tagline_velvia50">Painterly saturation · Mountains and sea</string>
+    <string name="film_tagline_vista200">90s catalog mood · Faded pastels</string>
+    <string name="film_tagline_ultramax400">Everyday moments turned into snapshots</string>
+    <string name="film_tagline_sx70">Soft instant look · Generous vignette</string>
 </resources>

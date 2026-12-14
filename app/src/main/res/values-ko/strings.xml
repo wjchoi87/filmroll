@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FilmRoll</string>
+
+    <!-- Common actions & content descriptions -->
+    <string name="action_save">저장</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_close">닫기</string>
+    <string name="cd_back">뒤로</string>
+    <string name="cd_close">닫기</string>
+    <string name="cd_share">공유</string>
+    <string name="cd_pro_only">Pro 전용</string>
+
+    <!-- Camera -->
+    <string name="camera_permission_rationale">필름 카메라를 쓰려면 카메라 권한이 필요하다</string>
+    <string name="camera_permission_allow">허락하기</string>
+    <string name="cd_flash">플래시</string>
+    <string name="cd_shutter_sound_on">셔터음 켜짐</string>
+    <string name="cd_shutter_sound_off">무음 모드</string>
+    <string name="cd_collapse_controls">컨트롤 접기</string>
+    <string name="cd_expand_controls">컨트롤 펼치기</string>
+    <string name="cd_import_gallery">갤러리에서 가져오기</string>
+    <string name="cd_switch_camera">전후 카메라 전환</string>
+
+    <!-- Save & error messages -->
+    <string name="msg_saved_to_roll">%1$s · Roll에 저장됨</string>
+    <string name="msg_save_failed">저장에 실패했다</string>
+    <string name="msg_photo_open_failed">사진을 열 수 없었다</string>
+
+    <!-- Editor -->
+    <string name="cd_film_preview">필름 미리보기</string>
+    <string name="edit_hold_original">길게 누르면 원본</string>
+    <string name="edit_intensity_subtle">미세</string>
+    <string name="edit_intensity_strong">강하게</string>
+    <string name="edit_save_to_roll">Roll에 저장</string>
+    <string name="edit_export_gallery">갤러리로</string>
+
+    <!-- Rolls -->
+    <string name="rolls_count">roll %1$d</string>
+    <string name="rolls_new_button">+ 새 롤</string>
+    <string name="toast_new_roll_created">새 롤을 감았다. 다음 촬영부터 여기에 담긴다</string>
+    <string name="toast_empty_roll_ready">이미 빈 롤이 준비돼 있다</string>
+    <string name="rolls_empty_message">아직 담긴 필름이 없다</string>
+    <string name="rolls_start_first">첫 Roll 시작하기</string>
+    <string name="dialog_delete_roll_title">Roll 삭제</string>
+    <string name="dialog_delete_roll_message">%1$s의 사진 %2$d장을 삭제할까?\n갤러리에 내보낸 사진은 그대로 남는다.</string>
+    <string name="dialog_rename_roll_title">롤 이름 바꾸기</string>
+    <string name="roll_shots_progress">%1$d / %2$d컷</string>
+    <string name="roll_shots_left">남은 %1$d컷</string>
+    <string name="roll_shots_full">다 찍은 롤</string>
+    <string name="roll_date_pattern">yyyy.MM.dd a h시 m분</string>
+
+    <!-- Roll detail -->
+    <string name="roll_detail_shots_left">%1$d / %2$d컷 · 남은 %3$d컷</string>
+    <string name="roll_detail_shots_full">%1$d / %2$d컷 · 다 찍음</string>
+    <string name="roll_detail_empty">아직 찍은 컷이 없다</string>
+    <string name="cd_frame_number">프레임 %1$d</string>
+    <string name="cd_empty_frame">빈 컷</string>
+    <string name="action_save_to_gallery">갤러리에 저장</string>
+
+    <!-- Pro dialog -->
+    <string name="pro_title">FilmRoll Pro</string>
+    <string name="pro_title_unlocked">FilmRoll Pro 사용 중</string>
+    <string name="pro_subtitle">필름 10종 전부 해금 + 전면 광고 제거</string>
+    <string name="pro_bullet_no_ads">전면 광고 영구 제거 (1회 결제, 구독 아님)</string>
+    <string name="pro_unlocked_thanks">모든 필름이 열려 있다. 감사합니다.</string>
+    <string name="pro_action_purchase">구매하기</string>
+
+    <!-- Film catalog taglines -->
+    <string name="film_tagline_portra400">부드러운 살결 · 따뜻한 베이지 톤</string>
+    <string name="film_tagline_superia400">쏙쏙 살리는 청록·그린 · 도시 스냅</string>
+    <string name="film_tagline_gold200">황금빛 자외선 · 향수 어린 일기</string>
+    <string name="film_tagline_hp5">클래식 흑백 · 다큐멘터리 질감</string>
+    <string name="film_tagline_cinestill800t">네온 야경 · 붉은 할레이션 글로우</string>
+    <string name="film_tagline_ektar100">매우 짙은 발색 · 여행·풍경</string>
+    <string name="film_tagline_velvia50">회화 같은 채도 · 산과 바다</string>
+    <string name="film_tagline_vista200">90년대 가전 카탈로그 · 바랜 파스텔</string>
+    <string name="film_tagline_ultramax400">평범한 하루도 스냅샷이 되는 필름</string>
+    <string name="film_tagline_sx70">인스턴트 특유의 흐린빛 · 넉넉한 비네팅</string>
+</resources>

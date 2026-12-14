@@ -1,5 +1,7 @@
 package dev.wonjin.filmroll.filter
 
+import androidx.annotation.StringRes
+import dev.wonjin.filmroll.R
 import kotlin.math.max
 import kotlin.math.min
 
@@ -75,8 +77,8 @@ data class FilmStock(
     val iso: Int,
     /** Pro(유료) 전용 여부 — 무료는 4종 */
     val pro: Boolean,
-    /** 한 줄 설명 (필터 선택 화면) */
-    val tagline: String,
+    /** 한 줄 설명 리소스 (필터 선택 화면) */
+    @param:StringRes val taglineRes: Int,
     /** 칩/스워치 색상 (ARGB) — 해당 필름 대표 톤 */
     val swatch: Long,
     val params: FilmParams,
@@ -96,7 +98,7 @@ object FilmCatalog {
             brand = "Kodak",
             iso = 400,
             pro = false,
-            tagline = "부드러운살결 · 따뜻한 베이지 톤",
+            taglineRes = R.string.film_tagline_portra400,
             swatch = 0xFFE3C9A7,
             params = FilmParams(
                 exposure = 0.10f,
@@ -116,7 +118,7 @@ object FilmCatalog {
             brand = "Fujifilm",
             iso = 400,
             pro = false,
-            tagline = "쏙쏙 살리는 청록·그린 · 도시 스냅",
+            taglineRes = R.string.film_tagline_superia400,
             swatch = 0xFF9FBF8F,
             params = FilmParams(
                 exposure = 0.06f,
@@ -137,7 +139,7 @@ object FilmCatalog {
             brand = "Kodak",
             iso = 200,
             pro = false,
-            tagline = "황금빛 자외선 · 향수 어린 일기",
+            taglineRes = R.string.film_tagline_gold200,
             swatch = 0xFFE8C878,
             params = FilmParams(
                 exposure = 0.14f,
@@ -157,7 +159,7 @@ object FilmCatalog {
             brand = "Ilford",
             iso = 400,
             pro = false,
-            tagline = "클래식 흑백 · 다큐멘터리 질감",
+            taglineRes = R.string.film_tagline_hp5,
             swatch = 0xFFB8B4AE,
             params = FilmParams(
                 exposure = 0.05f,
@@ -176,7 +178,7 @@ object FilmCatalog {
             brand = "CineStill",
             iso = 800,
             pro = true,
-            tagline = "네온 야경 · 붉은 할레이션 글로우",
+            taglineRes = R.string.film_tagline_cinestill800t,
             swatch = 0xFF6E86B8,
             params = FilmParams(
                 exposure = -0.05f,
@@ -197,7 +199,7 @@ object FilmCatalog {
             brand = "Kodak",
             iso = 100,
             pro = true,
-            tagline = "매우 짙한 발색 · 여행·풍경",
+            taglineRes = R.string.film_tagline_ektar100,
             swatch = 0xFFD96A4A,
             params = FilmParams(
                 exposure = 0.02f,
@@ -217,7 +219,7 @@ object FilmCatalog {
             brand = "Fujifilm",
             iso = 50,
             pro = true,
-            tagline = "회화 같은 채도 · 산과 바다",
+            taglineRes = R.string.film_tagline_velvia50,
             swatch = 0xFF4FA35C,
             params = FilmParams(
                 exposure = -0.02f,
@@ -237,7 +239,7 @@ object FilmCatalog {
             brand = "Agfa",
             iso = 200,
             pro = true,
-            tagline = "90년대 가전 카탈로그 · 바랜 파스텔",
+            taglineRes = R.string.film_tagline_vista200,
             swatch = 0xFFC9AFC0,
             params = FilmParams(
                 exposure = 0.12f,
@@ -259,7 +261,7 @@ object FilmCatalog {
             brand = "Kodak",
             iso = 400,
             pro = true,
-            tagline = "평범한 하루도 스냅샷이 되는 필름",
+            taglineRes = R.string.film_tagline_ultramax400,
             swatch = 0xFFE0A83E,
             params = FilmParams(
                 exposure = 0.08f,
@@ -279,7 +281,7 @@ object FilmCatalog {
             brand = "Polaroid",
             iso = 640,
             pro = true,
-            tagline = "인스턴트 특유의 흐린빛 · 넉넉한 비네팅",
+            taglineRes = R.string.film_tagline_sx70,
             swatch = 0xFFD8CFC0,
             params = FilmParams(
                 exposure = 0.10f,

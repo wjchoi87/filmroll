@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import dev.wonjin.filmroll.AppContainer
 import dev.wonjin.filmroll.FilmRollApp
+import dev.wonjin.filmroll.R
 import dev.wonjin.filmroll.filter.FilmCatalog
 import dev.wonjin.filmroll.filter.FilmStock
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -104,12 +105,12 @@ class CameraViewModel(private val app: Application) : AndroidViewModel(app) {
                 width = width,
                 height = height,
             )
-            _lastSavedMessage.value = "${_selectedFilm.value.name} · Roll에 저장됨"
+            _lastSavedMessage.value = app.getString(R.string.msg_saved_to_roll, _selectedFilm.value.name)
             true
         }.getOrElse {
             // 실패 원인을 남긴다 — 조용히 삼키면 파일만 쌓이고 롤엔 안 들어가는 문제를 추적할 수 없다
             android.util.Log.e("CameraViewModel", "롤 저장 실패", it)
-            _lastSavedMessage.value = "저장에 실패했다"
+            _lastSavedMessage.value = app.getString(R.string.msg_save_failed)
             false
         }.also { _saving.value = false }
     }

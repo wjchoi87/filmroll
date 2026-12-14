@@ -23,9 +23,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.wonjin.filmroll.R
 import dev.wonjin.filmroll.filter.FilmStock
 import dev.wonjin.filmroll.ui.theme.FilmAmber
 import dev.wonjin.filmroll.ui.theme.FilmCream
@@ -83,7 +85,7 @@ fun FilmChip(
             if (locked) {
                 Icon(
                     Icons.Filled.Lock,
-                    contentDescription = "Pro 전용",
+                    contentDescription = stringResource(R.string.cd_pro_only),
                     tint = FilmMuted,
                     modifier = Modifier.size(11.dp),
                 )

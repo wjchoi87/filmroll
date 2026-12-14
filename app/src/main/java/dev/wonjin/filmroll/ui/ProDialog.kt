@@ -14,10 +14,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.wonjin.filmroll.FilmRollApp
+import dev.wonjin.filmroll.R
 import dev.wonjin.filmroll.ui.theme.FilmAmber
 import dev.wonjin.filmroll.ui.theme.FilmCream
 import dev.wonjin.filmroll.ui.theme.FilmMuted
@@ -43,7 +45,7 @@ fun ProDialog(
         shape = RoundedCornerShape(16.dp),
         title = {
             Text(
-                if (proUnlocked) "FilmRoll Pro 사용 중" else "FilmRoll Pro",
+                stringResource(if (proUnlocked) R.string.pro_title_unlocked else R.string.pro_title),
                 color = FilmAmber,
                 fontWeight = FontWeight.Black,
             )
@@ -51,17 +53,17 @@ fun ProDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    "필름 10종 전부 해금 + 전면 광고 제거",
+                    stringResource(R.string.pro_subtitle),
                     color = FilmCream,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Bold,
                 )
                 ProBullet("CineStill 800T · Ektar 100 · Velvia 50")
                 ProBullet("Agfa Vista 200 · Ultramax 400 · SX-70")
-                ProBullet("전면 광고 영구 제거 (1회 결제, 구독 아님)")
+                ProBullet(stringResource(R.string.pro_bullet_no_ads))
                 if (proUnlocked) {
                     Text(
-                        "모든 필름이 열려 있다. 감사합니다.",
+                        stringResource(R.string.pro_unlocked_thanks),
                         color = FilmMuted,
                         fontSize = 12.sp,
                     )
@@ -71,13 +73,13 @@ fun ProDialog(
         confirmButton = {
             if (!proUnlocked) {
                 TextButton(onClick = { onPurchase() }) {
-                    Text("구매하기", color = FilmAmber, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.pro_action_purchase), color = FilmAmber, fontWeight = FontWeight.Bold)
                 }
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("닫기", color = FilmMuted)
+                Text(stringResource(R.string.action_close), color = FilmMuted)
             }
         },
     )

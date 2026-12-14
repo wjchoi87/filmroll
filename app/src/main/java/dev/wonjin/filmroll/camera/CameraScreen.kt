@@ -90,6 +90,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -98,6 +99,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import dev.wonjin.filmroll.FilmRollApp
+import dev.wonjin.filmroll.R
 import dev.wonjin.filmroll.filter.FilmCatalog
 import dev.wonjin.filmroll.gl.FilmGlRenderer
 import dev.wonjin.filmroll.ui.components.FilmChip
@@ -517,12 +519,12 @@ fun CameraScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
-                    "필름 카메라를 쓰려면 카메라 권한이 필요하다",
+                    stringResource(R.string.camera_permission_rationale),
                     color = FilmCream,
                     modifier = Modifier.padding(24.dp),
                 )
                 Text(
-                    "허락하기",
+                    stringResource(R.string.camera_permission_allow),
                     color = FilmAmber,
                     modifier = Modifier
                         .clickable { permissionLauncher.launch(Manifest.permission.CAMERA) }
@@ -643,7 +645,7 @@ fun CameraScreen(
                     }) {
                         Icon(
                             imageVector = if (flashOn) Icons.Filled.FlashOn else Icons.Filled.FlashOff,
-                            contentDescription = "플래시",
+                            contentDescription = stringResource(R.string.cd_flash),
                             tint = FilmCream,
                         )
                     }
@@ -655,7 +657,9 @@ fun CameraScreen(
                         Icon(
                             imageVector =
                                 if (shutterSoundOn) Icons.Filled.VolumeUp else Icons.Filled.MusicOff,
-                            contentDescription = if (shutterSoundOn) "셔터음 켜짐" else "무음 모드",
+                            contentDescription = stringResource(
+                                if (shutterSoundOn) R.string.cd_shutter_sound_on else R.string.cd_shutter_sound_off
+                            ),
                             tint = if (shutterSoundOn) FilmCream else FilmMuted,
                         )
                     }
@@ -738,7 +742,9 @@ fun CameraScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Filled.KeyboardArrowDown,
-                            contentDescription = if (panelExpanded) "컨트롤 접기" else "컨트롤 펼치기",
+                            contentDescription = stringResource(
+                                if (panelExpanded) R.string.cd_collapse_controls else R.string.cd_expand_controls
+                            ),
                             tint = FilmMuted,
                             modifier = Modifier
                                 .size(20.dp)
@@ -1026,7 +1032,7 @@ fun CameraScreen(
                     IconButton(onClick = onOpenGalleryPicker) {
                         Icon(
                             Icons.Filled.PhotoLibrary,
-                            contentDescription = "갤러리에서 가져오기",
+                            contentDescription = stringResource(R.string.cd_import_gallery),
                             tint = FilmCream,
                         )
                     }
@@ -1101,7 +1107,7 @@ fun CameraScreen(
                     }) {
                         Icon(
                             Icons.Filled.SwitchCamera,
-                            contentDescription = "전후 카메라 전환",
+                            contentDescription = stringResource(R.string.cd_switch_camera),
                             tint = FilmCream,
                         )
                     }

@@ -43,10 +43,12 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.wonjin.filmroll.FilmRollApp
+import dev.wonjin.filmroll.R
 import dev.wonjin.filmroll.filter.FilmCatalog
 import dev.wonjin.filmroll.ui.components.FilmChip
 import dev.wonjin.filmroll.ui.theme.FilmAmber
@@ -125,7 +127,7 @@ fun EditScreen(
                     if (shown != null) {
                         Image(
                             bitmap = shown.asImageBitmap(),
-                            contentDescription = "필름 미리보기",
+                            contentDescription = stringResource(R.string.cd_film_preview),
                             contentScale = ContentScale.Fit,
                             modifier = Modifier.fillMaxSize(),
                         )
@@ -150,7 +152,7 @@ fun EditScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         IconButton(onBack) {
-                            Icon(Icons.Filled.ArrowBack, "뒤로", tint = FilmCream)
+                            Icon(Icons.Filled.ArrowBack, stringResource(R.string.cd_back), tint = FilmCream)
                         }
                         Text(
                             selectedFilm.name,
@@ -160,7 +162,7 @@ fun EditScreen(
                         )
                         Spacer(Modifier.weight(1f))
                         Text(
-                            "길게 누르면 원본",
+                            stringResource(R.string.edit_hold_original),
                             color = FilmMuted,
                             fontSize = 10.sp,
                             modifier = Modifier.padding(end = 12.dp),
@@ -191,7 +193,7 @@ fun EditScreen(
                         Modifier.fillMaxWidth().padding(horizontal = 20.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text("미세", color = FilmMuted, fontSize = 11.sp)
+                        Text(stringResource(R.string.edit_intensity_subtle), color = FilmMuted, fontSize = 11.sp)
                         Slider(
                             value = intensity,
                             onValueChange = viewModel::setIntensity,
@@ -202,7 +204,7 @@ fun EditScreen(
                                 inactiveTrackColor = FilmMuted.copy(alpha = 0.4f),
                             ),
                         )
-                        Text("강하게", color = FilmMuted, fontSize = 11.sp)
+                        Text(stringResource(R.string.edit_intensity_strong), color = FilmMuted, fontSize = 11.sp)
                     }
 
                     Row(
@@ -213,7 +215,7 @@ fun EditScreen(
                             onClick = viewModel::saveToRoll,
                             modifier = Modifier.weight(1f),
                         ) {
-                            Text("Roll에 저장", color = FilmAmber, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.edit_save_to_roll), color = FilmAmber, fontWeight = FontWeight.Bold)
                         }
                         TextButton(
                             onClick = {
@@ -234,7 +236,7 @@ fun EditScreen(
                             },
                             modifier = Modifier.weight(1f),
                         ) {
-                            Text("갤러리로", color = FilmCream)
+                            Text(stringResource(R.string.edit_export_gallery), color = FilmCream)
                         }
                     }
                 }

@@ -38,10 +38,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.wonjin.filmroll.FilmRollApp
+import dev.wonjin.filmroll.R
 import dev.wonjin.filmroll.data.db.RollWithCount
 import dev.wonjin.filmroll.ui.components.AdBanner
 import dev.wonjin.filmroll.ui.theme.FilmAmber
@@ -82,7 +84,7 @@ fun RollsScreen(
             )
             Spacer(Modifier.weight(1f))
             Text(
-                "roll ${rolls.size}",
+                stringResource(R.string.rolls_count, rolls.size),
                 color = FilmMuted,
                 fontSize = 12.sp,
             )
@@ -94,7 +96,7 @@ fun RollsScreen(
              */
             val toastCtx = LocalContext.current
             Text(
-                "+ 새 롤",
+                stringResource(R.string.rolls_new_button),
                 color = FilmAmber,
                 fontWeight = FontWeight.Bold,
                 fontSize = 13.sp,
@@ -104,8 +106,10 @@ fun RollsScreen(
                         viewModel.startNewRoll { created ->
                             android.widget.Toast.makeText(
                                 toastCtx,
-                                if (created) "새 롤을 감았다. 다음 촬영부터 여기에 담긴다"
-                                else "이미 빈 롤이 준비돼 있다",
+                                toastCtx.getString(
+                                    if (created) R.string.toast_new_roll_created
+                                    else R.string.toast_empty_roll_ready
+                                ),
                                 android.widget.Toast.LENGTH_SHORT,
                             ).show()
                         }
@@ -119,10 +123,10 @@ fun RollsScreen(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(Icons.Filled.CameraAlt, null, tint = FilmMuted)
                     Spacer(Modifier.height(12.dp))
-                    Text("아직 담긴 필름이 없다", color = FilmMuted, fontSize = 14.sp)
+                    Text(stringResource(R.string.rolls_empty_message), color = FilmMuted, fontSize = 14.sp)
                     Spacer(Modifier.height(16.dp))
                     Text(
-                        "첫 Roll 시작하기",
+                        stringResource(R.string.rolls_start_first),
                         color = FilmAmber,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.clickable { onOpenCamera() },
@@ -168,10 +172,10 @@ fun RollsScreen(
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { pendingDelete = null },
             containerColor = FilmSurface,
-            title = { Text("Roll 삭제", color = FilmCream) },
+            title = { Text(stringResource(R.string.dialog_delete_roll_title), color = FilmCream) },
             text = {
                 Text(
-                    "${roll.title}의 사진 ${roll.photoCount}장을 삭제할까?\n갤러리에 내보낸 사진은 그대로 남는다.",
+                    stringResource(R.string.dialog_delete_roll_message, roll.title, roll.photoCount),
                     color = FilmMuted,
                 )
             },
@@ -179,11 +183,11 @@ fun RollsScreen(
                 androidx.compose.material3.TextButton(onClick = {
                     viewModel.deleteRoll(roll.id)
                     pendingDelete = null
-                }) { Text("삭제", color = Color(0xFFC4553B)) }
+                }) { Text(stringResource(R.string.action_delete), color = Color(0xFFC4553B)) }
             },
             dismissButton = {
                 androidx.compose.material3.TextButton(onClick = { pendingDelete = null }) {
-                    Text("취소", color = FilmMuted)
+                    Text(stringResource(R.string.action_cancel), color = FilmMuted)
                 }
             },
         )
@@ -205,7 +209,7 @@ internal fun RenameRollDialog(
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = FilmSurface,
-        title = { Text("롤 이름 바꾸기", color = FilmCream) },
+        title = { Text(stringResource(R.string.dialog_rename_roll_title), color = FilmCream) },
         text = {
             androidx.compose.material3.OutlinedTextField(
                 value = text,
@@ -224,11 +228,11 @@ internal fun RenameRollDialog(
             androidx.compose.material3.TextButton(
                 onClick = { onConfirm(text) },
                 enabled = text.isNotBlank(),
-            ) { Text("저장", color = if (text.isNotBlank()) FilmAmber else FilmMuted) }
+            ) { Text(stringResource(R.string.action_save), color = if (text.isNotBlank()) FilmAmber else FilmMuted) }
         },
         dismissButton = {
             androidx.compose.material3.TextButton(onClick = onDismiss) {
-                Text("취소", color = FilmMuted)
+                Text(stringResource(R.string.action_cancel), color = FilmMuted)
             }
         },
     )
@@ -281,27 +285,30 @@ private fun RollRow(
          */
         val size = dev.wonjin.filmroll.data.repo.PhotoRepository.ROLL_SIZE
         val left = (size - roll.photoCount).coerceAtLeast(0)
+        val datePattern = stringResource(R.string.roll_date_pattern)
+        val statusText = if (left > 0) stringResource(R.string.roll_shots_left, left)
+        else stringResource(R.string.roll_shots_full)
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(roll.title, color = FilmCream, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    "${roll.photoCount} / ${size}컷",
+                    stringResource(R.string.roll_shots_progress, roll.photoCount, size),
                     color = FilmMuted,
                     fontSize = 12.sp,
                 )
             }
             Text(
-                (if (left > 0) "남은 ${left}컷" else "다 찍은 롤") + " · " + dateFormat(roll.createdAt),
+                "$statusText · ${dateFormat(roll.createdAt, datePattern)}",
                 color = if (left > 0) FilmAmber.copy(alpha = 0.8f) else FilmMuted,
                 fontSize = 11.sp,
             )
         }
         IconButton(onDelete) {
-            Icon(Icons.Filled.Delete, "삭제", tint = FilmMuted)
+            Icon(Icons.Filled.Delete, stringResource(R.string.action_delete), tint = FilmMuted)
         }
     }
 }
 
-private fun dateFormat(ts: Long): String =
-    SimpleDateFormat("yyyy.MM.dd a h시 m분", Locale.KOREAN).format(Date(ts))
+private fun dateFormat(ts: Long, pattern: String): String =
+    SimpleDateFormat(pattern, Locale.getDefault()).format(Date(ts))

@@ -5,6 +5,7 @@ import androidx.exifinterface.media.ExifInterface
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.wonjin.filmroll.FilmRollApp
+import dev.wonjin.filmroll.R
 import dev.wonjin.filmroll.filter.FilmCatalog
 import dev.wonjin.filmroll.filter.FilmStock
 import kotlinx.coroutines.Dispatchers
@@ -77,7 +78,7 @@ class EditorViewModel(private val app: FilmRollApp) : ViewModel() {
                 _original.value = BitmapHolder(oriented)
                 reprocess()
             }.onFailure {
-                _message.value = "사진을 열 수 없었다"
+                _message.value = app.getString(R.string.msg_photo_open_failed)
             }
             _busy.value = false
         }
@@ -134,9 +135,9 @@ class EditorViewModel(private val app: FilmRollApp) : ViewModel() {
                     width = processed.width,
                     height = processed.height,
                 )
-                _message.value = "${_selectedFilm.value.name} · Roll에 저장됨"
+                _message.value = app.getString(R.string.msg_saved_to_roll, _selectedFilm.value.name)
             }.onFailure {
-                _message.value = "저장에 실패했다"
+                _message.value = app.getString(R.string.msg_save_failed)
             }
             _busy.value = false
         }

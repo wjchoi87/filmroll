@@ -70,10 +70,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.wonjin.filmroll.FilmRollApp
+import dev.wonjin.filmroll.R
 import dev.wonjin.filmroll.data.db.PhotoEntity
 import dev.wonjin.filmroll.filter.FilmCatalog
 import dev.wonjin.filmroll.ui.components.AdBanner
@@ -132,7 +134,7 @@ fun RollDetailScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onBack) {
-                Icon(Icons.Filled.ArrowBack, "뒤로", tint = FilmCream)
+                Icon(Icons.Filled.ArrowBack, stringResource(R.string.cd_back), tint = FilmCream)
             }
             Text(
                 rollTitle ?: "Roll %03d".format(rollId),
@@ -159,7 +161,8 @@ fun RollDetailScreen(
             val rollSize = dev.wonjin.filmroll.data.repo.PhotoRepository.ROLL_SIZE
             val left = (rollSize - photos.size).coerceAtLeast(0)
             Text(
-                "${photos.size} / ${rollSize}컷 · " + if (left > 0) "남은 ${left}컷" else "다 찍음",
+                if (left > 0) stringResource(R.string.roll_detail_shots_left, photos.size, rollSize, left)
+                else stringResource(R.string.roll_detail_shots_full, photos.size, rollSize),
                 color = FilmAmber.copy(alpha = 0.85f),
                 fontSize = 12.sp,
                 modifier = Modifier.padding(end = 12.dp),
@@ -209,7 +212,7 @@ fun RollDetailScreen(
             }
             if (photos.isEmpty()) {
                 Text(
-                    "아직 찍은 컷이 없다",
+                    stringResource(R.string.roll_detail_empty),
                     color = FilmMuted,
                     fontSize = 13.sp,
                     modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 24.dp),
@@ -300,7 +303,7 @@ private fun FilmFrameThumb(
             if (bmp != null) {
                 Image(
                     bitmap = bmp.asImageBitmap(),
-                    contentDescription = "프레임 $frameNo",
+                    contentDescription = stringResource(R.string.cd_frame_number, frameNo),
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),
                 )
@@ -355,7 +358,7 @@ private fun EmptyFramePlaceholder() {
     ) {
         Icon(
             androidx.compose.material.icons.Icons.Filled.CameraAlt,
-            contentDescription = "빈 컷",
+            contentDescription = stringResource(R.string.cd_empty_frame),
             tint = FilmAmber.copy(alpha = 0.35f),
             modifier = Modifier.size(36.dp),
         )
@@ -434,7 +437,7 @@ private fun PhotoViewer(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onDismiss) {
-                Icon(Icons.Filled.ArrowBack, "닫기", tint = FilmCream)
+                Icon(Icons.Filled.ArrowBack, stringResource(R.string.cd_close), tint = FilmCream)
             }
             Text("${film.brand} ${film.name}", color = FilmAmber, fontWeight = FontWeight.Bold, fontSize = 14.sp)
             Spacer(Modifier.weight(1f))
@@ -444,7 +447,7 @@ private fun PhotoViewer(
                     context.startActivity(intent)
                 }
             ) {
-                Icon(Icons.Filled.Share, "공유", tint = FilmCream)
+                Icon(Icons.Filled.Share, stringResource(R.string.cd_share), tint = FilmCream)
             }
             IconButton(
                 onClick = {
@@ -456,7 +459,7 @@ private fun PhotoViewer(
                     }
                 }
             ) {
-                Icon(Icons.Filled.Delete, "삭제", tint = FilmMuted)
+                Icon(Icons.Filled.Delete, stringResource(R.string.action_delete), tint = FilmMuted)
             }
         }
 
@@ -512,7 +515,7 @@ private fun PhotoViewer(
                 },
                 modifier = Modifier.weight(1f),
             ) {
-                Text("갤러리에 저장", color = FilmAmber, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.action_save_to_gallery), color = FilmAmber, fontWeight = FontWeight.Bold)
             }
         }
     }
